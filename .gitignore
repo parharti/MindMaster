@@ -1,0 +1,23 @@
+# Visual Studio cache
+.vs/
+
+# Build folders
+build/
+out/
+
+# Compiled binaries
+*.exe
+*.obj
+*.pdb
+
+# CMake cache files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Logs or temp
+*.log
