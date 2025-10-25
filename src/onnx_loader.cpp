@@ -34,14 +34,14 @@ load_initializers_from_onnx(const string& path) {
     // Step 1: open the ONNX file
     fstream input(path, ios::in | ios::binary);
     if (!input.is_open()) {
-        cerr << "❌ Failed to open ONNX file: " << path << endl;
+        cerr << " Failed to open ONNX file: " << path << endl;
         return tensors;
     }
 
 
     onnx::ModelProto model;
     if (!model.ParseFromIstream(&input)) {
-        cerr << "❌ Failed to parse ONNX model. Maybe file is corrupted?" << endl;
+        cerr << "Failed to parse ONNX model. Maybe file is corrupted?" << endl;
         return tensors;
     }
 
