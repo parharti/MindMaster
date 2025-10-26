@@ -1,6 +1,6 @@
 
 ```markdown
-# 🧠 MindMatcher  
+#  MindMatcher  
 ### A Minimal AI Inference & Benchmarking Engine in C++
 
 ![C++](https://img.shields.io/badge/C%2B%2B-17-blue)
@@ -10,7 +10,7 @@
 
 ---
 
-### 🚀 Overview  
+###  Overview  
 MindMatcher is a **tiny, educational AI inference engine** written in pure C++.  
 It can:
 - Load small **ONNX** models exported from PyTorch  
@@ -20,7 +20,7 @@ It can:
 
 ---
 
-### 🧩 Project Structure  
+### Project Structure  
 ```
 
 MindMatcher/
@@ -34,7 +34,7 @@ MindMatcher/
 
 ---
 
-### ⚙️ Build Instructions
+###  Build Instructions
 ```bash
 git clone https://github.com/parharti/MindMatcher.git
 cd MindMatcher
@@ -44,7 +44,7 @@ cmake --build build --config Release
 
 ---
 
-### ▶️ Run Inference
+###  Run Inference
 
 ```bash
 build\bin\Release\mindmatcher.exe
@@ -53,7 +53,7 @@ build\bin\Release\mindmatcher.exe
 Sample Output:
 
 ```
-✅ Found 4 tensors in model.
+ Found 4 tensors in model.
    ➜ fc1.weight [16x4]
    ➜ fc1.bias [16]
    ➜ fc2.weight [3x16]
@@ -73,13 +73,13 @@ build\bin\Release\mindmatcher_benchmark.exe
 Output:
 
 ```
-⚡ Benchmarking model: models/tiny_mlp.onnx (50 runs)
-✅ Average inference time: 0.00046 ms
+ Benchmarking model: models/tiny_mlp.onnx (50 runs)
+ Average inference time: 0.00046 ms
 ```
 
 ---
 
-### 🧭 Roadmap
+###  Roadmap
 
 * [x] Load ONNX
 * [x] Run inference
@@ -89,26 +89,21 @@ Output:
 
 ---
 
-### 👩‍💻 Maintainer
+###  Maintainer
 
 **Prisha Sharma**
-🌐 [GitHub](https://github.com/parharti)
+ [GitHub](https://github.com/parharti)
 
 ---
 
-📜 **License** — Apache 2.0
+ **License** — Apache 2.0
 
 > “To understand AI, sometimes you have to rebuild it from scratch.”
 
-```
-
----
-
-## ✨ Recommendation
-- Put the **compact version** on GitHub (`README.md`) for clean visibility.  
-- Add the **full expressive version** as `docs/DETAILED_README.md` (linked from the main one).  
+``` 
 
 ---
 
 Would you like me to make a **“docs/DETAILED_README.md”** with visuals (like architecture diagram, build flow, and inference pipeline illustration) — so your repo looks like a professional AI systems project page?
 ```
+
