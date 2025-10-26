@@ -1,5 +1,4 @@
 
-````markdown
 # MindMatcher
 
 MindMatcher is a small AI inference engine written in C++.
@@ -27,7 +26,7 @@ It can:
    ```bash
    git clone https://github.com/parharti/MindMatcher.git
    cd MindMatcher
-````
+	```
 
 2. Build using CMake:
 
