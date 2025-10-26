@@ -1,26 +1,24 @@
 ﻿#include "onnx_loader.h"
 #include "graph.h"
+#include "benchmark_runner.h"
+
 #include <iostream>
 
 int main() {
-    std::string model_path = "models/tiny_mlp.onnx";
+    // Run model normally
+    auto model = load_model_from_onnx("models/tiny_mlp.onnx");
+    Graph graph(model);
 
-    auto tensors = load_initializers_from_onnx(model_path);
-    if (tensors.empty()) {
-        std::cerr << "[ERROR] Failed to load model.\n";
-        return 1;
-    }
-
-    Graph g(tensors);
-
-    // Example input (e.g., 1x4)
     std::vector<float> input = { 0.5f, 0.2f, 0.1f, 0.7f };
+    auto output = graph.forward(input);
 
-    auto output = g.forward(input);
-
-    std::cout << "\n[OUTPUT] Model prediction:\n";
+    std::cout << "\n🧠 Final Output: ";
     for (auto v : output) std::cout << v << " ";
-    std::cout << "\n";
+    std::cout << std::endl;
+
+    // ✅ Add benchmark test
+    std::cout << "\n⚡ Running benchmark on model...\n";
+    benchmark_model("models/tiny_mlp.onnx", 50);
 
     return 0;
 }

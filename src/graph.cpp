@@ -1,32 +1,48 @@
-#include "graph.h"
+﻿#include "graph.h"
 #include "ops.h"
 #include <iostream>
 
-std::vector<float> Graph::forward(const std::vector<float>& input) {
-    // This is for a 2-layer MLP model: (input -> fc1 -> relu -> fc2 -> softmax)
+Graph::Graph(const ONNXModelSimple& model) {
+    tensors = model.tensors;
+    nodes = model.nodes;
+    std::cout << "🧠 Graph constructed with " << nodes.size() << " nodes and "
+        << tensors.size() << " tensors.\n";
+}
 
-    const auto& fc1_w = tensors.at("fc1.weight");
-    const auto& fc1_b = tensors.at("fc1.bias");
-    const auto& fc2_w = tensors.at("fc2.weight");
-    const auto& fc2_b = tensors.at("fc2.bias");
+std::vector<float> Graph::forward(const std::vector<float>& input_data) {
+    std::vector<float> current = input_data;
 
-    int in_dim = fc1_w.dims[1];
-    int hidden_dim = fc1_w.dims[0];
-    int out_dim = fc2_w.dims[0];
+    for (const auto& node : nodes) {
+#ifdef DEBUG_GRAPH
+        std::cout << "🚀 Executing Node: " << node.op_type << std::endl;
+#endif
 
-    int batch = input.size() / in_dim;
 
-    // FC1: input * W1^T + b1
-    auto fc1_out = matmul(input, fc1_w.data, batch, in_dim, hidden_dim);
-    add_bias_inplace(fc1_out, fc1_b.data, batch, hidden_dim);
-    relu_inplace(fc1_out);
+        if (node.op_type == "Gemm") {
+            // Gemm = X * W^T + B
+            const auto& W = tensors.at(node.inputs[1]);
+            const auto& B = tensors.at(node.inputs[2]);
 
-    // FC2: fc1_out * W2^T + b2
-    auto fc2_out = matmul(fc1_out, fc2_w.data, batch, hidden_dim, out_dim);
-    add_bias_inplace(fc2_out, fc2_b.data, batch, out_dim);
+            int in_dim = W.dims[1];
+            int out_dim = W.dims[0];
+            int batch = current.size() / in_dim;
 
-    // Softmax output
-    softmax_inplace(fc2_out, batch, out_dim);
+            auto out = matmul(current, W.data, batch, in_dim, out_dim);
+            add_bias_inplace(out, B.data, batch, out_dim);
+            current = out;
+        }
+        else if (node.op_type == "Relu") {
+            relu_inplace(current);
+        }
+        else if (node.op_type == "Softmax") {
+            int batch = 1;
+            int out_dim = static_cast<int>(current.size());
+            softmax_inplace(current, batch, out_dim);
+        }
+        else {
+            std::cerr << "⚠️ Unsupported operation: " << node.op_type << std::endl;
+        }
+    }
 
-    return fc2_out;
+    return current;
 }

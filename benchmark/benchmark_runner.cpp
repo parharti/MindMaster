@@ -1,30 +1,23 @@
 ﻿#include <chrono>
 #include <iostream>
 #include <vector>
+#include "benchmark_runner.h"
 #include "../src/onnx_loader.h"
 #include "../src/graph.h"
 
 using namespace std;
 using namespace std::chrono;
 
-void benchmark_model(const string& model_path, int runs = 10) {
+void benchmark_model(const string& model_path, int runs) {
     cout << "⚡ Benchmarking model: " << model_path << " (" << runs << " runs)\n";
 
-    // Load tensors from ONNX model
-    auto tensors = load_initializers_from_onnx(model_path);
+    auto model = load_model_from_onnx(model_path);
+    Graph graph(model);
 
-    // Build computation graph
-    Graph graph(tensors);
-
-    // Dummy input (same shape as your TinyMLP model input: 4 floats)
     vector<float> input = { 0.5f, 0.2f, 0.1f, 0.7f };
-
-    // Warm-up run
-    graph.forward(input);
+    graph.forward(input); // warm-up
 
     double total_ms = 0.0;
-
-    // Timed benchmark
     for (int i = 0; i < runs; ++i) {
         auto start = high_resolution_clock::now();
         graph.forward(input);
@@ -33,9 +26,4 @@ void benchmark_model(const string& model_path, int runs = 10) {
     }
 
     cout << "✅ Average inference time: " << (total_ms / runs) << " ms\n";
-}
-
-int main() {
-    benchmark_model("models/tiny_mlp.onnx", 50);
-    return 0;
 }

@@ -17,16 +17,17 @@ link_directories("C:/Users/sharm/Desktop/vcpkg/installed/x64-windows/lib")
 set(Protobuf_DIR "C:/Users/sharm/Desktop/vcpkg/installed/x64-windows/share/protobuf")
 find_package(protobuf CONFIG REQUIRED)
 
-# --- Sources for main engine
+# --- Sources for the unified app
 add_executable(mindmatcher
     src/main.cpp
     src/onnx_loader.cpp
     src/ops.cpp
     src/graph.cpp
+    benchmark/benchmark_runner.cpp   # ✅ include this so linker finds benchmark_model()
     C:/Users/sharm/Desktop/vcpkg/installed/x64-windows/include/onnx/onnx-ml.proto3.pb.cc
 )
 
-# --- Link libraries for main app
+# --- Link libraries
 target_link_libraries(mindmatcher PRIVATE
     protobuf::libprotobuf
 )
@@ -36,23 +37,4 @@ set_target_properties(mindmatcher PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin
 )
 
-# --------------------------------------------------------
-# ✅ Add Benchmark Executable
-# --------------------------------------------------------
-add_executable(mindmatcher_benchmark
-    benchmark/benchmark_runner.cpp
-    src/onnx_loader.cpp
-    src/ops.cpp
-    src/graph.cpp
-    C:/Users/sharm/Desktop/vcpkg/installed/x64-windows/include/onnx/onnx-ml.proto3.pb.cc
-)
-
-target_link_libraries(mindmatcher_benchmark PRIVATE
-    protobuf::libprotobuf
-)
-
-set_target_properties(mindmatcher_benchmark PROPERTIES
-    RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin
-)
-
-message(STATUS "✅ MindMatcher build configured with ONNX include path")
+message(STATUS "✅ MindMatcher build configured successfully with ONNX include path")
