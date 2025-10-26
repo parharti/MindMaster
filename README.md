@@ -1,21 +1,12 @@
 
 ```markdown
-#  MindMatcher  
-### A Minimal AI Inference & Benchmarking Engine in C++
-
-![C++](https://img.shields.io/badge/C%2B%2B-17-blue)
-![CMake](https://img.shields.io/badge/Build-CMake-green)
-![License](https://img.shields.io/badge/License-Apache%202.0-lightgrey)
-![Status](https://img.shields.io/badge/Status-Active-brightgreen)
-
----
 
 ###  Overview  
-MindMatcher is a **tiny, educational AI inference engine** written in pure C++.  
+MindMatcher is a  AI inference engine written in pure C++.  
 It can:
-- Load small **ONNX** models exported from PyTorch  
-- Run **forward inference**  
-- Benchmark **execution speed**  
+- Load small ONNX* models exported from PyTorch  
+- Run forward inference 
+- Benchmark execution speed 
 - Help you learn how frameworks like TensorRT or ONNX Runtime work internally  
 
 ---
@@ -106,4 +97,5 @@ Output:
 
 Would you like me to make a **“docs/DETAILED_README.md”** with visuals (like architecture diagram, build flow, and inference pipeline illustration) — so your repo looks like a professional AI systems project page?
 ```
+
 
