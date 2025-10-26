@@ -27,14 +27,17 @@ ONNXModelSimple load_model_from_onnx(const std::string& path) {
 
     std::fstream input(path, std::ios::in | std::ios::binary);
     if (!input.is_open()) {
+
         std::cerr << "❌ Failed to open ONNX file: " << path << std::endl;
         return model_simple;
+
     }
 
     onnx::ModelProto model;
     if (!model.ParseFromIstream(&input)) {
         std::cerr << "❌ Failed to parse ONNX model!" << std::endl;
         return model_simple;
+
     }
 
     const onnx::GraphProto& graph = model.graph();
