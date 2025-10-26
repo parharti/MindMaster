@@ -27,11 +27,11 @@ It can:
    git clone https://github.com/parharti/MindMatcher.git
    cd MindMatcher
 	```
-
-2. Build using CMake:
+	
+2. Build using CMake (update the path of vcpkg ):
 
    ```bash
-   cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=C:/Users/sharm/Desktop/vcpkg/scripts/buildsystems/vcpkg.cmake
+   cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=C:/Users/user/vcpkg/scripts/buildsystems/vcpkg.cmake
    cmake --build build --config Release
    ```
 
