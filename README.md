@@ -1,101 +1,96 @@
 
-```markdown
+````markdown
+# MindMatcher
 
-###  Overview  
-MindMatcher is a  AI inference engine written in pure C++.  
+MindMatcher is a small AI inference engine written in C++.
+
 It can:
-- Load small ONNX* models exported from PyTorch  
-- Run forward inference 
-- Benchmark execution speed 
-- Help you learn how frameworks like TensorRT or ONNX Runtime work internally  
+- Load ONNX models (exported from PyTorch)
+- Run forward inference
+- Benchmark model performance
 
 ---
 
-### Project Structure  
-```
+## Project Structure
 
-MindMatcher/
-├── src/            # Core inference engine (ONNX parser, ops, graph)
-├── benchmark/      # Benchmarking code
-├── models/         # ONNX models
-├── python/         # Python scripts for model export
-└── CMakeLists.txt  # Build configuration
+- `src/` → Core engine files (graph, ops, ONNX loader)
+- `benchmark/` → Benchmarking code
+- `models/` → ONNX model files
+- `python/` → Scripts for exporting models from PyTorch
+- `CMakeLists.txt` → Build configuration
 
+---
+
+## Build Steps
+
+1. Clone the project:
+   ```bash
+   git clone https://github.com/parharti/MindMatcher.git
+   cd MindMatcher
 ````
 
----
+2. Build using CMake:
 
-###  Build Instructions
-```bash
-git clone https://github.com/parharti/MindMatcher.git
-cd MindMatcher
-cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=C:/Users/sharm/Desktop/vcpkg/scripts/buildsystems/vcpkg.cmake
-cmake --build build --config Release
-````
+   ```bash
+   cmake -B build -S . -DCMAKE_TOOLCHAIN_FILE=C:/Users/sharm/Desktop/vcpkg/scripts/buildsystems/vcpkg.cmake
+   cmake --build build --config Release
+   ```
 
 ---
 
-###  Run Inference
+## Run Inference
+
+Run the main executable:
 
 ```bash
 build\bin\Release\mindmatcher.exe
 ```
 
-Sample Output:
+Example output:
 
 ```
- Found 4 tensors in model.
-   ➜ fc1.weight [16x4]
-   ➜ fc1.bias [16]
-   ➜ fc2.weight [3x16]
-   ➜ fc2.bias [3]
-[OUTPUT] Model prediction:
-0.374905 0.324475 0.30062
+Found 4 tensors in model.
+fc1.weight [16x4]
+fc1.bias [16]
+fc2.weight [3x16]
+fc2.bias [3]
+
+Final Output: 0.3749 0.3244 0.3006
 ```
 
 ---
 
-### ⏱️ Benchmark Performance
+## Benchmark Model
 
 ```bash
-build\bin\Release\mindmatcher_benchmark.exe
+build\bin\Release\mindmatcher.exe
 ```
 
-Output:
+Example output:
 
 ```
- Benchmarking model: models/tiny_mlp.onnx (50 runs)
- Average inference time: 0.00046 ms
+Benchmarking model: models/tiny_mlp.onnx (50 runs)
+Average inference time: 0.00046 ms
 ```
 
 ---
 
-###  Roadmap
+## Roadmap
 
-* [x] Load ONNX
+* [x] Load ONNX model
 * [x] Run inference
 * [x] Benchmark model
-* [ ] Per-layer profiling
-* [ ] GPU / SIMD acceleration
+* [ ] Add per-layer profiling
+* [ ] GPU / SIMD optimization
 
 ---
 
-###  Maintainer
+## Maintainer
 
 **Prisha Sharma**
- [GitHub](https://github.com/parharti)
+[GitHub Profile](https://github.com/parharti)
 
 ---
-
- **License** — Apache 2.0
 
 > “To understand AI, sometimes you have to rebuild it from scratch.”
-
-``` 
-
----
-
-Would you like me to make a **“docs/DETAILED_README.md”** with visuals (like architecture diagram, build flow, and inference pipeline illustration) — so your repo looks like a professional AI systems project page?
-```
-
 
